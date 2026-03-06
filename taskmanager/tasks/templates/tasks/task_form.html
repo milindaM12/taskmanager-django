@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    <h2>{% if task %}Edit Task{% else %}New Task{% endif %}</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Title:</label>
+        <input type="text" name="title" value="{{ task.title }}" required>
+        
+        <label>Description:</label>
+        <textarea name="description">{{ task.description }}</textarea>
+        
+        <label>Status:</label>
+        <select name="status">
+            <option value="TODO" {% if task.status == 'TODO' %}selected{% endif %}>To Do</option>
+            <option value="INPROGRESS" {% if task.status == 'INPROGRESS' %}selected{% endif %}>In Progress</option>
+            <option value="DONE" {% if task.status == 'DONE' %}selected{% endif %}>Done</option>
+        </select>
+        
+        <label>Due Date:</label>
+        <input type="date" name="due_date" value="{{ task.due_date|date:'Y-m-d' }}">
+        
+        <button type="submit">Save</button>
+        <a href="{% url 'task_list' %}">Cancel</a>
+    </form>
+{% endblock %}

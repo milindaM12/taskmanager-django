@@ -1,0 +1,27 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px;">
+        <h1>Welcome to Task Manager</h1>
+        <p style="font-size: 18px; color: #666;">Organize your tasks efficiently</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="{% url 'task_list' %}" class="button" style="font-size: 18px; padding: 15px 30px;">
+                View My Tasks
+            </a>
+            <a href="{% url 'task_create' %}" class="button" style="font-size: 18px; padding: 15px 30px; background-color: #28a745;">
+                Create New Task
+            </a>
+        </div>
+        
+        <div style="margin-top: 50px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h3>Features:</h3>
+            <ul style="font-size: 16px; line-height: 2;">
+                <li>✅ Create and manage tasks</li>
+                <li>📅 Set due dates</li>
+                <li>🔄 Track task status (To Do, In Progress, Done)</li>
+                <li>✏️ Edit and delete tasks</li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

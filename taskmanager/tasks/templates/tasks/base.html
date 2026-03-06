@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        
+        nav { 
+            background-color: #007bff; 
+            padding: 15px; 
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 10px 20px; 
+            margin: 0 5px; 
+        }
+        nav a:hover { background-color: #0056b3; border-radius: 5px; }
+        
+        .user-info { color: white; }
+        
+        .task { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .task.DONE { background-color: #d4edda; }
+        .task.INPROGRESS { background-color: #fff3cd; }
+        
+        button, a.button { 
+            padding: 8px 15px; margin: 5px; text-decoration: none; 
+            background-color: #007bff; color: white; border: none; 
+            border-radius: 3px; cursor: pointer; display: inline-block;
+        }
+        button:hover, a.button:hover { background-color: #0056b3; }
+        
+        input, textarea, select { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="{% url 'home' %}">🏠 Home</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'task_list' %}">📋 My Tasks</a>
+                <a href="{% url 'task_create' %}">➕ New Task</a>
+            {% endif %}
+        </div>
+        <div class="user-info">
+            {% if user.is_authenticated %}
+                Welcome, {{ user.username }}! | 
+                <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: white; cursor: pointer; padding: 0; text-decoration: underline;">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a> | 
+                <a href="{% url 'signup' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+    
+    {% block content %}{% endblock %}
+</body>
+</html>

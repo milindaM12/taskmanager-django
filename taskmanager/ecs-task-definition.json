@@ -1,0 +1,80 @@
+{
+  "family": "taskmanager-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::663590917827:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "taskmanager",
+      "image": "663590917827.dkr.ecr.us-east-1.amazonaws.com/taskmanager:latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "DEBUG",
+          "value": "False"
+        },
+        {
+          "name": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "name": "DB_HOST",
+          "value": "taskmanager-db.xxxxxx.us-east-1.rds.amazonaws.com"
+        },
+        {
+          "name": "DB_PORT",
+          "value": "5432"
+        },
+        {
+          "name": "DB_NAME",
+          "value": "taskmanager"
+        },
+        {
+          "name": "DB_USER",
+          "value": "taskuser"
+        },
+        {
+          "name": "AWS_STORAGE_BUCKET_NAME",
+          "value": "taskmanager-static-files-yourname"
+        },
+        {
+          "name": "AWS_S3_REGION_NAME",
+          "value": "us-east-1"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:663590917827:secret:taskmanager/SECRET_KEY-XXXXXX"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:663590917827:secret:taskmanager/DB_PASSWORD-XXXXXX"
+        },
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:663590917827:secret:taskmanager/AWS_ACCESS_KEY_ID-XXXXXX"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:663590917827:secret:taskmanager/AWS_SECRET_ACCESS_KEY-XXXXXX"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/taskmanager",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
